@@ -29,17 +29,15 @@ git push -u origin main
 
 ## Deploy to Render
 
-1. Create a Render PostgreSQL database and copy its internal connection URL.
-2. Create a Render Web Service from the GitHub repository. Choose the Python runtime and place the service in the same region as the database.
-3. Set `DATABASE_URL` to the database’s internal connection URL and generate a unique `SECRET_KEY` in Render. Set `PYTHON_VERSION` to a supported Python 3.13 patch release. Render supplies `RENDER` and `RENDER_EXTERNAL_HOSTNAME`. The app uses these values to disable debug mode and configure the allowed host and HTTPS origin.
-4. Set the build command to `pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate`.
-5. Set the start command to `gunicorn config.wsgi:application` and deploy.
-6. Check the deployment logs and open the public URL. Verify the project gallery images, Google Drive trailer playback, and the Chatbase bubble. The build command adds the seven projects through Django migrations.
-7. If your service includes Render Shell, run `python manage.py createsuperuser` there and sign in at `/admin/`. Enter your password privately at the prompt.
+1. Create a Render Web Service from the GitHub repository and choose the Python runtime.
+2. Generate a unique `SECRET_KEY` in Render and set `PYTHON_VERSION` to a supported Python 3.13 patch release. Leave `DATABASE_URL` unset to use SQLite. Render supplies `RENDER` and `RENDER_EXTERNAL_HOSTNAME`, which the app uses to disable debug mode and configure the allowed host and HTTPS origin.
+3. Set the build command to `pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate`. The migrations create the SQLite database during the build and add all seven projects.
+4. Set the start command to `gunicorn config.wsgi:application` and deploy.
+5. Check the deployment logs and open the public URL. Verify the project gallery images, Google Drive trailer playback, and the Chatbase bubble.
 
 [Render’s Django deployment guide](https://render.com/docs/deploy-django)
 
-Free web services can spin down while idle and lack Shell access. Free PostgreSQL databases expire after 30 days. The seven public projects are available after the build, even before an admin account exists. [Render’s free instance limits](https://render.com/docs/free)
+SQLite changes made on Render, including Django Admin edits and new accounts, can be lost on restart, spin-down, or redeploy. The public projects come from the build and require no admin account. For durable admin changes, set `DATABASE_URL` to a Render PostgreSQL internal URL in the same region as the web service. If the service includes Render Shell, create an admin with `python manage.py createsuperuser`. [Render’s free instance limits](https://render.com/docs/free)
 
 ## Project media
 

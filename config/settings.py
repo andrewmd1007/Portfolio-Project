@@ -45,12 +45,16 @@ TEMPLATES = [{
         "django.contrib.messages.context_processors.messages",
     ]},
 }]
-DATABASES = {"default": dj_database_url.config(
-    default=None if ON_RENDER else f"sqlite:///{(BASE_DIR / 'db.sqlite3').as_posix()}",
-    conn_max_age=60 if ON_RENDER else 0,
-)}
-if ON_RENDER and DATABASES["default"].get("ENGINE") != "django.db.backends.postgresql":
-    raise ValueError("Set DATABASE_URL to the Render PostgreSQL internal URL.")
+database_url = os.getenv("DATABASE_URL")
+if database_url:
+    DATABASES = {"default": dj_database_url.parse(database_url, conn_max_age=60 if ON_RENDER else 0)}
+    if ON_RENDER and DATABASES["default"]["ENGINE"] != "django.db.backends.postgresql":
+        raise ValueError("On Render, use a PostgreSQL DATABASE_URL or omit it to use SQLite.")
+else:
+    DATABASES = {"default": {
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": BASE_DIR / "db.sqlite3",
+    }}
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": f"django.contrib.auth.password_validation.{validator}"}
