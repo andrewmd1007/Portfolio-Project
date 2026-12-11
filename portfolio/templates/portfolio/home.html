@@ -1,0 +1,30 @@
+{% extends "portfolio/base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+{% load static %}
+<section class="hero">
+  <div class="container hero-layout{% if headshot %} with-portrait{% endif %}">
+    <div>
+      <p class="eyebrow">Baylor University · Class of 2027</p>
+      <h1>Andrew Depwe</h1>
+      <p class="hero-headline">Business, analytics, and applied AI</p>
+      <p class="intro">I’m studying Management, Management Information Systems, and Business Analytics. This portfolio brings together my coursework in AI, data, and web development.</p>
+      <div class="actions">
+        <a class="action action-gold" href="{% url 'portfolio:projects' %}">Explore projects</a>
+        <a class="action action-outline" href="{% url 'portfolio:resume' %}">View resume</a>
+        <a class="hero-link" href="{% url 'portfolio:contact' %}">Contact me</a>
+      </div>
+    </div>
+    {% if headshot %}
+      <div class="portrait"><img src="{% static headshot %}" alt="Portrait of Andrew Depwe"></div>
+    {% endif %}
+  </div>
+</section>
+<section class="container home-about">
+  <div>
+    <h2>About me</h2>
+    <p>Andrew Depwe is a senior at Baylor University studying Management Information Systems, Management, and Business Analytics. He enjoys planning projects, coordinating teams, and turning ideas into results. His leadership experience includes mentoring students, chairing a first-place Homecoming float project, and serving with Freedom International Ministries in the Dominican Republic.</p>
+  </div>
+  <a href="{% url 'portfolio:about' %}">More about my background</a>
+</section>
+{% endblock %}

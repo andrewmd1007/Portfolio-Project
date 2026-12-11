@@ -1,0 +1,25 @@
+{% extends "portfolio/base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<div class="container page-section">
+  <h1>About me</h1>
+  <p class="intro">I’m Andrew Depwe, a Baylor University student studying Management, Management Information Systems, and Business Analytics. In my coursework, I explore how data, software, and AI can be applied to business problems.</p>
+  <div class="content-grid">
+    <section class="panel">
+      <h2>Education</h2>
+      <p class="fw-semibold mb-1">Baylor University</p>
+      <p>BBA in Management, Management Information Systems, and Business Analytics<br>Minor in Religion · Expected May 2027</p>
+    </section>
+    <section class="panel">
+      <h2>Experience and leadership</h2>
+      <ul>
+        <li>As a project management intern with Freedom International, I coordinated volunteers, materials, and tools for construction projects in the Dominican Republic.</li>
+        <li>As a marketing consultant for Seen and Loved Studios, I developed a customer acquisition plan and helped formalize the studio’s strategy.</li>
+        <li>At PharmAssist, I helped develop a digital healthcare app and pitched the idea to raise funding.</li>
+        <li>As Phi Kappa Chi’s parade float chair, I led the design and construction of Baylor Homecoming floats.</li>
+      </ul>
+      <a href="{% url 'portfolio:resume' %}">View my resume</a>
+    </section>
+  </div>
+</div>
+{% endblock %}

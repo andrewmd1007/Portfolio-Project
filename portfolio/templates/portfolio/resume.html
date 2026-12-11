@@ -1,0 +1,18 @@
+{% extends "portfolio/base.html" %}
+{% block title %}Resume{% endblock %}
+{% block content %}
+<div class="container page-section">
+  <h1>Resume</h1>
+  {% load static %}
+  <p class="intro">Andrew Depwe · Baylor University · BBA expected May 2027</p>
+  <section class="panel wide-panel">
+    <h2>Andrew Depwe’s resume</h2>
+    {% if resume_pdf %}
+      <a class="action action-green" href="{% static resume_pdf %}" download>Download resume (PDF)</a>
+    {% else %}
+      <p>The PDF is currently unavailable. You can request a copy by email.</p>
+      <a class="action action-green" href="mailto:Andrew_Depwe1@baylor.edu?subject=Resume%20request">Request my resume</a>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
